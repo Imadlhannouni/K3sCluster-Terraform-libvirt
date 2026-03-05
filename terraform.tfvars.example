@@ -1,0 +1,17 @@
+cluster_name        = "k3s"
+ssh_public_key_path = "~/.ssh/id_rsa.pub"
+network_cidr        = "192.168.110.0/24"
+
+# Generate a random token: openssl rand -hex 32
+k3s_token = "CHANGE_ME_WITH_A_RANDOM_TOKEN"
+
+# Control plane
+server_memory    = 2048
+server_vcpu      = 2
+server_disk_size = 8589934592
+
+# Workers
+agent_count     = 2
+agent_memory    = 3072
+agent_vcpu      = 2
+agent_disk_size = 8589934592
