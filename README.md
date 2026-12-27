@@ -1,5 +1,7 @@
 # Local K3s cluster with Terraform and libvirt
 
+[![Terraform validation](https://github.com/Imadlhannouni/K3sCluster-Terraform-libvirt/actions/workflows/validate.yml/badge.svg?branch=master)](https://github.com/Imadlhannouni/K3sCluster-Terraform-libvirt/actions/workflows/validate.yml)
+
 A reproducible Kubernetes lab on a Linux workstation: provision one K3s control-plane VM and a configurable number of worker VMs with Terraform, KVM/libvirt and cloud-init.
 
 ## Architecture
@@ -89,6 +91,10 @@ terraform output -raw kubeconfig_command
 ```
 
 Treat the retrieved kubeconfig as a secret. For access from the host, the server address in the kubeconfig may need to point to the VM's actual IP instead of localhost; for the lab, running `kubectl` over SSH avoids that extra setup.
+
+## Continuous integration
+
+GitHub Actions runs `terraform init -backend=false` and `terraform validate` on pushes and pull requests. No infrastructure is created by the workflow; actual VM provisioning and cluster readiness must be checked on a KVM-capable host.
 
 ## Project layout
 
